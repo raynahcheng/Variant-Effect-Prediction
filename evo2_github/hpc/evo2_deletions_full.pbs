@@ -1,0 +1,17 @@
+#!/bin/bash
+#PBS -N Evo2_Deletions
+#PBS -l select=1:ncpus=16:mem=16gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+#PBS -o /data/upadhyayullava/evo2/logs/evo2_deletions_full.log
+
+set -e
+
+cd /data/upadhyayullava/evo2
+
+module load python/3.12.8
+source evo2_env/bin/activate
+
+export NVIDIA_API_KEY="$(cat ~/.config/evo2/nvidia_api_key)"
+
+python -u evo2_deletions_full.py --workers 16

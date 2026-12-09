@@ -1,0 +1,17 @@
+#!/bin/bash
+#PBS -N evo2_api
+#PBS -l select=1:ncpus=8:mem=8gb
+#PBS -l walltime=48:00:00
+#PBS -j oe
+set -euo pipefail
+cd /data/upadhyayullava/evo2
+module load python/3.12.8
+source evo2_env/bin/activate
+# The secret is held in a user-readable-only file; never print it.
+source "$HOME/.config/evo2/nvidia_api.env"
+python evo2_api_parallel.py \
+  --input /data/upadhyayullava/evo2/results/evo2_stratified_snvs.csv \
+  --fasta /data/upadhyayullava/evo2/reference/hg38.fa \
+  --output /data/upadhyayullava/evo2/results/evo2_parallel_checkpoint.csv \
+  --errors /data/upadhyayullava/evo2/results/evo2_parallel_errors.csv \
+  --limit 0 --workers 8
